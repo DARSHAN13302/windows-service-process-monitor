@@ -367,12 +367,12 @@ class TestWindowsMonitorAgent(unittest.TestCase):
 
     def test_18_v2_cwd_safe_sample_path_and_payload_validation(self) -> None:
         old_cwd = os.getcwd()
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
                 os.chdir(tmp)
                 self.assertTrue(dashboard_utils.DEFAULT_SAMPLE_PATH.is_file())
-        finally:
-            os.chdir(old_cwd)
+            finally:
+                os.chdir(old_cwd)
 
         self.assertEqual(dashboard_utils.validate_report_payload(["not", "a", "dict"])[0], False)
         self.assertEqual(dashboard_utils.validate_report_payload({"host_info": "bad"})[0], False)

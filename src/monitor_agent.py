@@ -535,16 +535,15 @@ def enumerate_services() -> list[dict[str, Any]]:
     services: list[dict[str, Any]] = []
     for svc in psutil.win_service_iter():
         try:
-            cfg = svc.as_dict()
             services.append({
-                "name": cfg.get("name", ""),
-                "display_name": cfg.get("display_name", ""),
-                "status": cfg.get("status", ""),
-                "start_type": cfg.get("start_type", ""),
-                "binpath": cfg.get("binpath") or "",
-                "username": cfg.get("username") or "",
+                "name": svc.name() or "",
+                "display_name": svc.display_name() or "",
+                "status": svc.status() or "",
+                "start_type": svc.start_type() or "",
+                "binpath": svc.binpath() or "",
+                "username": svc.username() or "",
             })
-        except (psutil.AccessDenied, psutil.NoSuchProcess):
+        except (psutil.AccessDenied, psutil.NoSuchProcess, FileNotFoundError, OSError):
             continue
     return services
 
