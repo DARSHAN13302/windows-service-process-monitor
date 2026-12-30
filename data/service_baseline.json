@@ -1,0 +1,18 @@
+{
+  "EventLog": {
+    "name": "EventLog",
+    "display_name": "Windows Event Log",
+    "status": "running",
+    "start_type": "automatic",
+    "binpath": "C:\\Windows\\System32\\svchost.exe -k LocalServiceNetworkRestricted -p",
+    "username": "NT AUTHORITY\\LocalService"
+  },
+  "LegacyPrinterHelper": {
+    "name": "LegacyPrinterHelper",
+    "display_name": "Legacy Printer Helper",
+    "status": "running",
+    "start_type": "automatic",
+    "binpath": "C:\\Program Files\\Legacy Printer\\helper.exe --daemon",
+    "username": "LocalSystem"
+  }
+}

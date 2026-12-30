@@ -1,0 +1,50 @@
+<mxfile host="app.diagrams.net" modified="2026-12-30T11:00:00.000Z" agent="AgentCore" version="24.7.17">
+  <diagram id="win-monitor-arch" name="Windows Service &amp; Process Monitor">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Windows Service &amp; Process Monitoring Agent — Self-Verifying AgentCore Architecture (OCSF + MITRE ATT&amp;CK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;fontColor=#FFFFFF;strokeColor=#0F172A;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1080" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="&lt;b&gt;0. Trigger Controller&lt;/b&gt;&lt;br&gt;--once | --watch | --init-baseline&lt;br&gt;Strictly Read-Only Defensive Mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;1A. Process &amp; Integrity Collector&lt;/b&gt;&lt;br&gt;psutil.process_iter (PID, PPID, exe, cmdline)&lt;br&gt;Cached SHA-256 + Authenticode Signature" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="360" y="100" width="350" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;1B. SCM Service Enumerator&lt;/b&gt;&lt;br&gt;psutil.win_service_iter()&lt;br&gt;Loads data/service_baseline.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="770" y="100" width="350" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;2A. Lineage &amp; Entropy Engine&lt;/b&gt;&lt;br&gt;4-hop ancestor chain reconstruction&lt;br&gt;Office/Service -&gt; Shell/LOLBin (T1059)&lt;br&gt;Shannon Entropy (H&gt;4.2) &amp; -enc (T1027)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;2B. Startup Service Drift Auditor&lt;/b&gt;&lt;br&gt;Baseline diff (new / modified binpath)&lt;br&gt;Unquoted paths &amp; writable binaries&lt;br&gt;MITRE: T1543.003, T1574.009 / .010" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="415" y="250" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="&lt;b&gt;2C. Masquerade &amp; Integrity Engine&lt;/b&gt;&lt;br&gt;config/rules.json blacklist / allowlist&lt;br&gt;svchost/lsass outside System32 (T1036.005)&lt;br&gt;%TEMP% staging &amp; NotSigned (T1204.002)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="790" y="250" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="&lt;b&gt;3A. AgentCore Watchdog &amp; Risk Scorer&lt;/b&gt;&lt;br&gt;Host Risk Score (0-100) &amp; Alert Dedup IDs&lt;br&gt;OCSF UID 2004 + SHA-256 Report Integrity Seal&lt;br&gt;Logs Latency, RSS MB &amp; AccessDenied" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="425" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="&lt;b&gt;3B. Structured Telemetry Export&lt;/b&gt;&lt;br&gt;reports/monitoring_alerts.jsonl (SIEM)&lt;br&gt;reports/detection_report.json (OCSF+Seal)&lt;br&gt;reports/detection_report.md (Blue Team)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0F766E;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="415" y="425" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="&lt;b&gt;3C. Deployed Streamlit SOC Dashboard&lt;/b&gt;&lt;br&gt;Risk Score KPI + MITRE Distribution Chart&lt;br&gt;Multi-Axis Filters + Lineage Drill-Down&lt;br&gt;Drag-and-Drop JSON Upload &amp; CSV Export" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="790" y="425" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n1" target="n2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0284C7;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n2" target="n3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0284C7;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n2" target="n4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n3" target="n5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n2" target="n6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n4" target="n7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n5" target="n7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="n6" target="n7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="n7" target="n8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n8" target="n9" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0F766E;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

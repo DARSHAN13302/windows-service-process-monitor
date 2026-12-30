@@ -1,0 +1,192 @@
+{
+  "suspicious_parent_child": {
+    "winword.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "wscript.exe",
+      "cscript.exe",
+      "mshta.exe",
+      "certutil.exe",
+      "rundll32.exe",
+      "bitsadmin.exe",
+      "regsvr32.exe",
+      "curl.exe"
+    ],
+    "excel.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "wscript.exe",
+      "cscript.exe",
+      "mshta.exe",
+      "certutil.exe",
+      "bitsadmin.exe",
+      "regsvr32.exe",
+      "curl.exe"
+    ],
+    "powerpnt.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "mshta.exe",
+      "certutil.exe",
+      "curl.exe"
+    ],
+    "outlook.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "wscript.exe",
+      "mshta.exe",
+      "curl.exe"
+    ],
+    "onenote.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "wscript.exe",
+      "cscript.exe",
+      "mshta.exe",
+      "curl.exe"
+    ],
+    "acrord32.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "mshta.exe",
+      "certutil.exe"
+    ],
+    "wmiprvse.exe": [
+      "powershell.exe",
+      "pwsh.exe",
+      "cmd.exe",
+      "mshta.exe",
+      "certutil.exe",
+      "bitsadmin.exe",
+      "regsvr32.exe"
+    ],
+    "services.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "mshta.exe",
+      "regsvr32.exe"
+    ],
+    "w3wp.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "certutil.exe",
+      "bitsadmin.exe",
+      "curl.exe",
+      "whoami.exe",
+      "net.exe",
+      "net1.exe"
+    ],
+    "sqlservr.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "certutil.exe",
+      "bitsadmin.exe",
+      "curl.exe"
+    ],
+    "mshta.exe": [
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "regsvr32.exe",
+      "rundll32.exe",
+      "certutil.exe",
+      "curl.exe"
+    ]
+  },
+  "system_binary_expected_dirs": {
+    "svchost.exe": [
+      "c:\\windows\\system32",
+      "c:\\windows\\syswow64"
+    ],
+    "lsass.exe": [
+      "c:\\windows\\system32"
+    ],
+    "csrss.exe": [
+      "c:\\windows\\system32"
+    ],
+    "services.exe": [
+      "c:\\windows\\system32"
+    ],
+    "smss.exe": [
+      "c:\\windows\\system32"
+    ],
+    "wininit.exe": [
+      "c:\\windows\\system32"
+    ],
+    "winlogon.exe": [
+      "c:\\windows\\system32"
+    ],
+    "lsm.exe": [
+      "c:\\windows\\system32"
+    ],
+    "spoolsv.exe": [
+      "c:\\windows\\system32"
+    ],
+    "conhost.exe": [
+      "c:\\windows\\system32"
+    ],
+    "taskhostw.exe": [
+      "c:\\windows\\system32"
+    ]
+  },
+  "suspicious_path_keywords": [
+    "\\appdata\\local\\temp\\",
+    "\\appdata\\roaming\\temp\\",
+    "\\windows\\temp\\",
+    "\\users\\public\\",
+    "\\downloads\\",
+    "\\programdata\\temp\\",
+    "\\perflogs\\",
+    "\\$recycle.bin\\"
+  ],
+  "suspicious_service_interpreters": [
+    "cmd.exe",
+    "powershell.exe",
+    "pwsh.exe",
+    "mshta.exe",
+    "wscript.exe",
+    "cscript.exe",
+    "rundll32.exe",
+    "regsvr32.exe",
+    "certutil.exe",
+    "bitsadmin.exe"
+  ],
+  "entropy_monitored_interpreters": [
+    "powershell.exe",
+    "pwsh.exe",
+    "cmd.exe",
+    "mshta.exe",
+    "wscript.exe",
+    "cscript.exe"
+  ],
+  "entropy_threshold": 4.2,
+  "entropy_min_length": 48,
+  "blacklisted_processes": [
+    "mimikatz.exe",
+    "nc.exe",
+    "ncat.exe",
+    "psexec.exe",
+    "procdump.exe"
+  ],
+  "whitelisted_processes": [
+    "system",
+    "registry",
+    "smss.exe",
+    "csrss.exe",
+    "wininit.exe",
+    "services.exe",
+    "lsass.exe",
+    "svchost.exe",
+    "explorer.exe",
+    "python.exe",
+    "code.exe"
+  ]
+}

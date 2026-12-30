@@ -1,0 +1,53 @@
+name: CI — Lint, Cross-OS Tests & Artifact Seal Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint-and-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Ruff
+        run: pip install ruff==0.8.4
+      - name: Lint Python sources
+        run: ruff check src tests
+      - name: Validate JSON policies and verify sample report SHA-256 seal
+        run: |
+          python -c "
+          import json, pathlib
+          from src.dashboard_utils import verify_report_integrity, validate_report_payload
+          for p in ['config/rules.json', 'data/service_baseline.json', 'reports/sample_detection_report.json']:
+              json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+          sample = json.loads(pathlib.Path('reports/sample_detection_report.json').read_text(encoding='utf-8'))
+          ok, msg = validate_report_payload(sample)
+          assert ok, msg
+          status, stored, computed = verify_report_integrity(sample)
+          assert status == 'VERIFIED', f'Sample report seal check failed: {status} ({stored} != {computed})'
+          print(f'Verified sample_detection_report.json seal: {stored}')
+          "
+
+  test-matrix:
+    needs: lint-and-policy
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run defensive monitoring & dashboard security tests
+        run: pytest -v tests/test_monitor_agent.py
